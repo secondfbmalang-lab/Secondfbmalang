@@ -1,0 +1,15 @@
+{
+  "name": "Second FB Malang",
+  "short_name": "Second FB",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F4F7FA",
+  "theme_color": "#123A6B",
+  "icons": [
+    {
+      "src": "/img/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

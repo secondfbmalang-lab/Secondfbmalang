@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <rect width="800" height="600" fill="#E9EFF5"/>
+  <circle cx="400" cy="220" r="90" fill="#123A6B"/>
+  <path d="M240 460c0-88 72-140 160-140s160 52 160 140" fill="#123A6B"/>
+  <text x="400" y="530" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#0F1E2E">[Foto Pemilik Asli]</text>
+</svg>

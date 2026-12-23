@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <rect width="800" height="600" fill="#E9EFF5"/>
+  <rect x="220" y="160" width="360" height="220" rx="12" fill="#123A6B"/>
+  <rect x="240" y="380" width="30" height="60" fill="#4A5B70"/>
+  <rect x="530" y="380" width="30" height="60" fill="#4A5B70"/>
+  <text x="400" y="510" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#0F1E2E">Foto Furnitur &amp; Kos</text>
+</svg>

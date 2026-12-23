@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <rect width="800" height="600" fill="#E9EFF5"/>
+  <rect x="280" y="120" width="240" height="320" rx="24" fill="#123A6B"/>
+  <rect x="300" y="150" width="200" height="240" rx="8" fill="#F4F7FA"/>
+  <text x="400" y="500" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#0F1E2E">Foto HP Second</text>
+</svg>

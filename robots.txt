@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+# Crawler pencarian AI (diizinkan)
+User-agent: OAI-SearchBot
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://secondfbmalang.example/sitemap.xml

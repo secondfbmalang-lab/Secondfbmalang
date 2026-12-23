@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kontak | Second FB Malang</title>
+  <meta name="description" content="Hubungi Second FB Malang lewat WhatsApp, email, atau susun pesan cepat dari formulir kontak.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://secondfbmalang.example/kontak/">
+  <meta name="theme-color" content="#123A6B">
+
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="/css/style.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous" defer></script>
+  <script src="/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Langsung ke isi</a>
+
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-lg sf-navbar" aria-label="Navigasi utama">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="/">
+          <img src="/img/logo.jpg" alt="" width="32" height="32" class="rounded-circle">
+          <span>Second FB Malang</span>
+        </a>
+        <button class="navbar-toggler text-white" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Buka menu">
+          <i class="bi bi-list fs-4" aria-hidden="true"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-2">
+            <li class="nav-item"><a class="nav-link" href="/">Beranda</a></li>
+            <li class="nav-item"><a class="nav-link" href="/tentang/">Tentang</a></li>
+            <li class="nav-item"><a class="nav-link" href="/paket/">Paket</a></li>
+            <li class="nav-item"><a class="nav-link" href="/portofolio/">Portofolio</a></li>
+            <li class="nav-item"><a class="nav-link" href="/kontak/" aria-current="page">Kontak</a></li>
+          </ul>
+          <a class="btn btn-sf" href="https://wa.me/6285730614552?text=Halo%20Second%20FB%20Malang%2C%20saya%20ingin%20bertanya." target="_blank" rel="noopener" data-track="klik_whatsapp" data-source="navbar_kontak">
+            <i class="bi bi-whatsapp" aria-hidden="true"></i> Chat WhatsApp
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="sf-section">
+      <div class="container">
+        <h1 class="mb-3">Hubungi kami</h1>
+        <p class="text-muted-sf mb-5">Formulir ini hanya menyusun pesan WhatsApp di perangkatmu dan tidak menyimpan data pribadi.</p>
+
+        <div class="row g-5">
+          <div class="col-lg-5">
+            <div class="sf-card p-4">
+              <h2 class="h4 mb-3">Informasi kontak</h2>
+              <ul class="list-unstyled mb-0">
+                <li class="mb-3"><strong>WhatsApp:</strong><br>085730614552</li>
+                <li class="mb-3"><strong>Alamat:</strong><br>Bakalankrajan, Kec. Sukun, Kota Malang, Jawa Timur 65148</li>
+                <li class="mb-3"><strong>Jam operasional:</strong><br>09.00–22.00</li>
+                <li><strong>Area layanan:</strong><br>Kota Malang, Kab. Malang, Kota Batu</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="sf-card p-4">
+              <h2 class="h4 mb-3">Susun pesan WhatsApp</h2>
+              <form id="kontak-form" data-wa="6285730614552" novalidate>
+                <div class="mb-3">
+                  <label for="nama" class="form-label fw-semibold">Nama panggilan</label>
+                  <input type="text" class="form-control" id="nama" name="nama" required>
+                  <div id="err-nama" class="sf-error-text d-none" role="alert"></div>
+                </div>
+                <div class="mb-3">
+                  <label for="layanan" class="form-label fw-semibold">Keperluan</label>
+                  <select class="form-select" id="layanan" name="layanan" required>
+                    <option value="">Pilih keperluan...</option>
+                    <option value="Titip Jual">Titip Jual</option>
+                    <option value="Jual Cepat">Jual Cepat</option>
+                    <option value="Carikan Barang">Carikan Barang</option>
+                    <option value="Tanya Barang">Tanya Barang</option>
+                  </select>
+                  <div id="err-layanan" class="sf-error-text d-none" role="alert"></div>
+                </div>
+                <div class="mb-4">
+                  <label for="pesan" class="form-label fw-semibold">Detail barang atau pertanyaan</label>
+                  <textarea class="form-control" id="pesan" name="pesan" rows="4" required></textarea>
+                  <div id="err-pesan" class="sf-error-text d-none" role="alert"></div>
+                </div>
+                <button type="submit" class="btn btn-sf">
+                  <i class="bi bi-whatsapp" aria-hidden="true"></i> Buka WhatsApp dengan Pesan Ini
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-sf-blue py-5">
+    <div class="container">
+      <p class="small mb-0">&copy; 2026 Second FB Malang.</p>
+    </div>
+  </footer>
+</body>
+</html>
