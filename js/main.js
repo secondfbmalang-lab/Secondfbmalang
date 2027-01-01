@@ -81,12 +81,27 @@
   // 4. Contact form -> compose WhatsApp message without storing data (F5)
   var contactForm = document.getElementById('kontak-form');
   if (contactForm) {
+    var layananSelect = document.getElementById('layanan');
+    var pembelianFields = document.getElementById('pembelian-fields');
+    if (layananSelect && pembelianFields) {
+      layananSelect.addEventListener('change', function () {
+        if (layananSelect.value === 'Pembelian Sepatu') {
+          pembelianFields.classList.remove('d-none');
+        } else {
+          pembelianFields.classList.add('d-none');
+        }
+      });
+    }
+
     contactForm.addEventListener('submit', function (e) {
       e.preventDefault();
 
       var nama = document.getElementById('nama');
       var layanan = document.getElementById('layanan');
       var pesan = document.getElementById('pesan');
+      var pengiriman = document.getElementById('pengiriman');
+      var waPembeli = document.getElementById('wa-pembeli');
+      var alamatLengkap = document.getElementById('alamat-lengkap');
       var isValid = true;
 
       function setError(input, errId, msg) {
@@ -119,6 +134,26 @@
         setError(layanan, 'err-layanan', '');
       }
 
+      if (layanan.value === 'Pembelian Sepatu') {
+        if (!pengiriman.value) {
+          setError(pengiriman, 'err-pengiriman', 'Pilih jenis pengiriman (J&T Express, SiCepat, atau COD).');
+        } else {
+          setError(pengiriman, 'err-pengiriman', '');
+        }
+
+        if (!waPembeli.value.trim() || waPembeli.value.trim().length < 9) {
+          setError(waPembeli, 'err-wa-pembeli', 'Masukkan nomor WhatsApp pembeli yang aktif.');
+        } else {
+          setError(waPembeli, 'err-wa-pembeli', '');
+        }
+
+        if (!alamatLengkap.value.trim() || alamatLengkap.value.trim().length < 10) {
+          setError(alamatLengkap, 'err-alamat', 'Tuliskan alamat lengkap untuk pengiriman.');
+        } else {
+          setError(alamatLengkap, 'err-alamat', '');
+        }
+      }
+
       if (!pesan.value.trim() || pesan.value.trim().length < 10) {
         setError(pesan, 'err-pesan', 'Jelaskan barang atau pertanyaanmu minimal 10 karakter.');
       } else {
@@ -127,10 +162,15 @@
 
       if (!isValid) return;
 
-      var waNumber = contactForm.getAttribute('data-wa') || '6281234567890';
+      var waNumber = contactForm.getAttribute('data-wa') || '6285730614552';
       var text = 'Halo Second FB Malang, saya ' + nama.value.trim() +
-        '. Keperluan: ' + layanan.value +
-        '. Detail: ' + pesan.value.trim();
+        '. Keperluan: ' + layanan.value;
+      if (layanan.value === 'Pembelian Sepatu') {
+        text += '. Pengiriman: ' + pengiriman.value +
+          '. No. WA Pembeli: ' + waPembeli.value.trim() +
+          '. Alamat Lengkap: ' + alamatLengkap.value.trim();
+      }
+      text += '. Detail: ' + pesan.value.trim();
 
       trackEvent('klik_whatsapp', { sumber: 'formulir_kontak' });
       window.open('https://wa.me/' + waNumber + '?text=' + encodeURIComponent(text), '_blank', 'noopener');

@@ -83,12 +83,35 @@
                   <label for="layanan" class="form-label fw-semibold">Keperluan</label>
                   <select class="form-select" id="layanan" name="layanan" required>
                     <option value="">Pilih keperluan...</option>
+                    <option value="Pembelian Sepatu">Pembelian Sepatu</option>
                     <option value="Titip Jual">Titip Jual</option>
                     <option value="Jual Cepat">Jual Cepat</option>
                     <option value="Carikan Barang">Carikan Barang</option>
                     <option value="Tanya Barang">Tanya Barang</option>
                   </select>
                   <div id="err-layanan" class="sf-error-text d-none" role="alert"></div>
+                </div>
+                <div id="pembelian-fields" class="d-none">
+                  <div class="mb-3">
+                    <label for="pengiriman" class="form-label fw-semibold">Jenis pengiriman</label>
+                    <select class="form-select" id="pengiriman" name="pengiriman">
+                      <option value="">Pilih pengiriman...</option>
+                      <option value="J&amp;T Express">J&amp;T Express</option>
+                      <option value="SiCepat">SiCepat</option>
+                      <option value="COD Wilayah Malang">COD Wilayah Malang</option>
+                    </select>
+                    <div id="err-pengiriman" class="sf-error-text d-none" role="alert"></div>
+                  </div>
+                  <div class="mb-3">
+                    <label for="wa-pembeli" class="form-label fw-semibold">Nomor WhatsApp pembeli</label>
+                    <input type="tel" class="form-control" id="wa-pembeli" name="wa_pembeli" placeholder="Contoh: 081234567890">
+                    <div id="err-wa-pembeli" class="sf-error-text d-none" role="alert"></div>
+                  </div>
+                  <div class="mb-3">
+                    <label for="alamat-lengkap" class="form-label fw-semibold">Alamat lengkap</label>
+                    <textarea class="form-control" id="alamat-lengkap" name="alamat_lengkap" rows="3" placeholder="Jalan, RT/RW, Kelurahan, Kecamatan, Kota/Kabupaten, Kode Pos"></textarea>
+                    <div id="err-alamat" class="sf-error-text d-none" role="alert"></div>
+                  </div>
                 </div>
                 <div class="mb-4">
                   <label for="pesan" class="form-label fw-semibold">Detail barang atau pertanyaan</label>
