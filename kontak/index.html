@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="id">
 <head>
   <meta charset="utf-8">
@@ -111,6 +111,15 @@
                     <label for="alamat-lengkap" class="form-label fw-semibold">Alamat lengkap</label>
                     <textarea class="form-control" id="alamat-lengkap" name="alamat_lengkap" rows="3" placeholder="Jalan, RT/RW, Kelurahan, Kecamatan, Kota/Kabupaten, Kode Pos"></textarea>
                     <div id="err-alamat" class="sf-error-text d-none" role="alert"></div>
+                  </div>
+                  <div class="mb-3">
+                    <label for="pembayaran" class="form-label fw-semibold">Metode pembayaran</label>
+                    <select class="form-select" id="pembayaran" name="pembayaran">
+                      <option value="">Pilih metode pembayaran...</option>
+                      <option value="Langsung Lunas">Langsung Lunas</option>
+                      <option value="DP 50%">DP 50%</option>
+                    </select>
+                    <div id="err-pembayaran" class="sf-error-text d-none" role="alert"></div>
                   </div>
                 </div>
                 <div class="mb-4">

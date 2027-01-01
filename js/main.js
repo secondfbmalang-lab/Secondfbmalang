@@ -102,6 +102,7 @@
       var pengiriman = document.getElementById('pengiriman');
       var waPembeli = document.getElementById('wa-pembeli');
       var alamatLengkap = document.getElementById('alamat-lengkap');
+      var pembayaran = document.getElementById('pembayaran');
       var isValid = true;
 
       function setError(input, errId, msg) {
@@ -147,10 +148,16 @@
           setError(waPembeli, 'err-wa-pembeli', '');
         }
 
-        if (!alamatLengkap.value.trim() || alamatLengkap.value.trim().length < 10) {
-          setError(alamatLengkap, 'err-alamat', 'Tuliskan alamat lengkap untuk pengiriman.');
+        if (!alamatLengkap.value.trim() || alamatLengkap.value.trim().length < 25) {
+          setError(alamatLengkap, 'err-alamat', 'Alamat belum lengkap (minimal 25 karakter). Sertakan nama jalan, RT/RW, kelurahan, kecamatan, dan kota/kabupaten.');
         } else {
           setError(alamatLengkap, 'err-alamat', '');
+        }
+
+        if (!pembayaran.value) {
+          setError(pembayaran, 'err-pembayaran', 'Pilih metode pembayaran terlebih dahulu: Langsung Lunas atau DP 50%.');
+        } else {
+          setError(pembayaran, 'err-pembayaran', '');
         }
       }
 
@@ -167,6 +174,7 @@
         '. Keperluan: ' + layanan.value;
       if (layanan.value === 'Pembelian Sepatu') {
         text += '. Pengiriman: ' + pengiriman.value +
+          '. Pembayaran: ' + pembayaran.value +
           '. No. WA Pembeli: ' + waPembeli.value.trim() +
           '. Alamat Lengkap: ' + alamatLengkap.value.trim();
       }
