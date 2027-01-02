@@ -200,6 +200,22 @@
       text += '. Detail: ' + pesan.value.trim();
 
       trackEvent('klik_whatsapp', { sumber: 'formulir_kontak' });
+
+      // Mark pending ordered items as SOLD in localStorage
+      if (layanan.value === 'Pembelian Sepatu') {
+        try {
+          var pending = JSON.parse(sessionStorage.getItem('sf_pending_order') || '[]');
+          if (pending.length > 0) {
+            var soldList = JSON.parse(localStorage.getItem('sf_sold_items') || '[]');
+            pending.forEach(function (itemName) {
+              if (soldList.indexOf(itemName) === -1) soldList.push(itemName);
+            });
+            localStorage.setItem('sf_sold_items', JSON.stringify(soldList));
+            sessionStorage.removeItem('sf_pending_order');
+          }
+        } catch (err) {}
+      }
+
       window.open('https://wa.me/' + waNumber + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
     });
 
@@ -287,6 +303,13 @@
       checkoutEl.href = '/kontak/?pesanan=' + encodeURIComponent(pesananText);
     }
 
+    document.getElementById('sf-cart-checkout').addEventListener('click', function () {
+      try {
+        var names = cart.map(function (item) { return item.name; });
+        sessionStorage.setItem('sf_pending_order', JSON.stringify(names));
+      } catch (err) {}
+    });
+
     document.getElementById('sf-cart-clear').addEventListener('click', function () {
       cart = [];
       renderCart();
@@ -303,8 +326,30 @@
       var price = priceEl ? parsePrice(priceEl.textContent) : 0;
       var sizes = parseSizes(stampEl ? stampEl.textContent : '');
 
+      var isSold = false;
+      try {
+        var soldItems = JSON.parse(localStorage.getItem('sf_sold_items') || '[]');
+        if (soldItems.indexOf(name) !== -1) isSold = true;
+      } catch (err) {}
+
+      if (isSold && stampEl) {
+        stampEl.textContent = 'SOLD';
+        stampEl.style.background = '#B42318';
+      }
+
       var controls = document.createElement('div');
       controls.className = 'mt-3 pt-3 border-top';
+
+      if (isSold) {
+        var soldBtn = document.createElement('button');
+        soldBtn.type = 'button';
+        soldBtn.className = 'btn btn-secondary btn-sm w-100';
+        soldBtn.disabled = true;
+        soldBtn.textContent = 'SOLD (Sudah Dipesan)';
+        controls.appendChild(soldBtn);
+        body.appendChild(controls);
+        return;
+      }
 
       var select = document.createElement('select');
       select.className = 'form-select form-select-sm mb-2';
