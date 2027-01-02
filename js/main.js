@@ -83,12 +83,23 @@
   if (contactForm) {
     var layananSelect = document.getElementById('layanan');
     var pembelianFields = document.getElementById('pembelian-fields');
+    var pengirimanSelect = document.getElementById('pengiriman');
+    var nonShopeeFields = document.getElementById('non-shopee-fields');
     if (layananSelect && pembelianFields) {
       layananSelect.addEventListener('change', function () {
         if (layananSelect.value === 'Pembelian Sepatu') {
           pembelianFields.classList.remove('d-none');
         } else {
           pembelianFields.classList.add('d-none');
+        }
+      });
+    }
+    if (pengirimanSelect && nonShopeeFields) {
+      pengirimanSelect.addEventListener('change', function () {
+        if (pengirimanSelect.value === 'Shopee SPX (Biaya Admin 15%)') {
+          nonShopeeFields.classList.add('d-none');
+        } else {
+          nonShopeeFields.classList.remove('d-none');
         }
       });
     }
@@ -137,20 +148,26 @@
 
       if (layanan.value === 'Pembelian Sepatu') {
         if (!pengiriman.value) {
-          setError(pengiriman, 'err-pengiriman', 'Pilih jenis pengiriman (J&T Express, SiCepat, atau COD).');
+          setError(pengiriman, 'err-pengiriman', 'Pilih jenis pengiriman (J&T Express, SiCepat, Shopee SPX, atau COD).');
         } else {
           setError(pengiriman, 'err-pengiriman', '');
         }
 
-        if (!waPembeli.value.trim() || waPembeli.value.trim().length < 9) {
-          setError(waPembeli, 'err-wa-pembeli', 'Masukkan nomor WhatsApp pembeli yang aktif.');
+        var isShopee = pengiriman.value === 'Shopee SPX (Biaya Admin 15%)';
+        if (!isShopee) {
+          if (!waPembeli.value.trim() || waPembeli.value.trim().length < 9) {
+            setError(waPembeli, 'err-wa-pembeli', 'Masukkan nomor WhatsApp pembeli yang aktif.');
+          } else {
+            setError(waPembeli, 'err-wa-pembeli', '');
+          }
+
+          if (!alamatLengkap.value.trim() || alamatLengkap.value.trim().length < 25) {
+            setError(alamatLengkap, 'err-alamat', 'Alamat belum lengkap (minimal 25 karakter). Sertakan nama jalan, RT/RW, kelurahan, kecamatan, dan kota/kabupaten.');
+          } else {
+            setError(alamatLengkap, 'err-alamat', '');
+          }
         } else {
           setError(waPembeli, 'err-wa-pembeli', '');
-        }
-
-        if (!alamatLengkap.value.trim() || alamatLengkap.value.trim().length < 25) {
-          setError(alamatLengkap, 'err-alamat', 'Alamat belum lengkap (minimal 25 karakter). Sertakan nama jalan, RT/RW, kelurahan, kecamatan, dan kota/kabupaten.');
-        } else {
           setError(alamatLengkap, 'err-alamat', '');
         }
 
@@ -174,9 +191,11 @@
         '. Keperluan: ' + layanan.value;
       if (layanan.value === 'Pembelian Sepatu') {
         text += '. Pengiriman: ' + pengiriman.value +
-          '. Pembayaran: ' + pembayaran.value +
-          '. No. WA Pembeli: ' + waPembeli.value.trim() +
-          '. Alamat Lengkap: ' + alamatLengkap.value.trim();
+          '. Pembayaran: ' + pembayaran.value;
+        if (pengiriman.value !== 'Shopee SPX (Biaya Admin 15%)') {
+          text += '. No. WA Pembeli: ' + waPembeli.value.trim() +
+            '. Alamat Lengkap: ' + alamatLengkap.value.trim();
+        }
       }
       text += '. Detail: ' + pesan.value.trim();
 
