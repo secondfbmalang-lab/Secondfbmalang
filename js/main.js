@@ -183,6 +183,154 @@
       trackEvent('klik_whatsapp', { sumber: 'formulir_kontak' });
       window.open('https://wa.me/' + waNumber + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
     });
+
+    // Auto-fill from Katalog cart (?pesanan=...)
+    var urlParams = new URLSearchParams(window.location.search);
+    var pesananParam = urlParams.get('pesanan');
+    if (pesananParam && layananSelect && pembelianFields) {
+      layananSelect.value = 'Pembelian Sepatu';
+      pembelianFields.classList.remove('d-none');
+      var pesanEl = document.getElementById('pesan');
+      if (pesanEl) {
+        pesanEl.value = pesananParam;
+      }
+    }
+  }
+
+  // 5. Katalog Cart with Mandatory Size Selection
+  var portfolioGrid = document.getElementById('portfolio-grid');
+  if (portfolioGrid) {
+    var cart = [];
+    var cards = portfolioGrid.querySelectorAll('[data-portfolio-item]');
+
+    function parsePrice(str) {
+      var num = parseInt((str || '').replace(/[^0-9]/g, ''), 10);
+      return isNaN(num) ? 0 : num;
+    }
+
+    function formatRupiah(num) {
+      return 'Rp' + num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
+    function parseSizes(stampText) {
+      var match = (stampText || '').match(/Sz\s*([0-9,\s]+)/i);
+      if (match && match[1]) {
+        return match[1].split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+      }
+      return ['All Size / Konfirmasi'];
+    }
+
+    // Create sticky cart bar
+    var cartBar = document.createElement('div');
+    cartBar.id = 'sf-cart-bar';
+    cartBar.className = 'fixed-bottom bg-white border-top shadow-lg py-3 d-none';
+    cartBar.style.zIndex = '1050';
+    cartBar.innerHTML =
+      '<div class="container">' +
+        '<div class="d-flex flex-wrap align-items-center justify-content-between gap-3">' +
+          '<div>' +
+            '<div class="fw-bold text-primary" id="sf-cart-summary">0 sepatu di keranjang</div>' +
+            '<div class="small text-muted-sf" id="sf-cart-items-list"></div>' +
+          '</div>' +
+          '<div class="d-flex align-items-center gap-2">' +
+            '<button type="button" class="btn btn-outline-secondary btn-sm" id="sf-cart-clear">Kosongkan</button>' +
+            '<a href="/kontak/" class="btn btn-sf btn-sm" id="sf-cart-checkout">Lanjut ke Pesanan <i class="bi bi-arrow-right" aria-hidden="true"></i></a>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(cartBar);
+
+    function renderCart() {
+      var summaryEl = document.getElementById('sf-cart-summary');
+      var listEl = document.getElementById('sf-cart-items-list');
+      var checkoutEl = document.getElementById('sf-cart-checkout');
+
+      if (cart.length === 0) {
+        cartBar.classList.add('d-none');
+        document.body.style.paddingBottom = '';
+        return;
+      }
+
+      cartBar.classList.remove('d-none');
+      document.body.style.paddingBottom = '96px';
+
+      var total = 0;
+      var lines = [];
+      cart.forEach(function (item) {
+        total += item.price;
+        lines.push(item.name + ' (Sz ' + item.size + ' - ' + formatRupiah(item.price) + ')');
+      });
+
+      summaryEl.textContent = cart.length + ' sepatu dipilih · Total: ' + formatRupiah(total);
+      listEl.textContent = lines.join(' | ');
+
+      var pesananText = 'Saya ingin memesan:\n- ' + lines.join('\n- ') + '\nTotal: ' + formatRupiah(total);
+      checkoutEl.href = '/kontak/?pesanan=' + encodeURIComponent(pesananText);
+    }
+
+    document.getElementById('sf-cart-clear').addEventListener('click', function () {
+      cart = [];
+      renderCart();
+    });
+
+    cards.forEach(function (card) {
+      var body = card.querySelector('.p-3');
+      var titleEl = card.querySelector('h2');
+      var priceEl = card.querySelector('.fw-bold.text-primary');
+      var stampEl = card.querySelector('.sf-sold-stamp');
+      if (!body || !titleEl) return;
+
+      var name = titleEl.textContent.trim();
+      var price = priceEl ? parsePrice(priceEl.textContent) : 0;
+      var sizes = parseSizes(stampEl ? stampEl.textContent : '');
+
+      var controls = document.createElement('div');
+      controls.className = 'mt-3 pt-3 border-top';
+
+      var select = document.createElement('select');
+      select.className = 'form-select form-select-sm mb-2';
+      select.setAttribute('aria-label', 'Pilih ukuran untuk ' + name);
+      var defaultOpt = document.createElement('option');
+      defaultOpt.value = '';
+      defaultOpt.textContent = 'Pilih Size...';
+      select.appendChild(defaultOpt);
+
+      sizes.forEach(function (sz) {
+        var opt = document.createElement('option');
+        opt.value = sz;
+        opt.textContent = 'Size ' + sz;
+        select.appendChild(opt);
+      });
+
+      var errDiv = document.createElement('div');
+      errDiv.className = 'sf-error-text d-none mb-2';
+      errDiv.textContent = 'Pilih size terlebih dahulu.';
+
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn btn-sf btn-sm w-100';
+      btn.innerHTML = '<i class="bi bi-cart-plus" aria-hidden="true"></i> Tambah ke Keranjang';
+
+      btn.addEventListener('click', function () {
+        if (!select.value) {
+          errDiv.classList.remove('d-none');
+          select.focus();
+          return;
+        }
+        errDiv.classList.add('d-none');
+        cart.push({ name: name, price: price, size: select.value });
+        renderCart();
+      });
+
+      select.addEventListener('change', function () {
+        if (select.value) errDiv.classList.add('d-none');
+      });
+
+      controls.appendChild(select);
+      controls.appendChild(errDiv);
+      controls.appendChild(btn);
+      body.appendChild(controls);
+    });
   }
 
   // 5. Lazy load map on click (About page)
