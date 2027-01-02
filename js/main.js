@@ -326,7 +326,7 @@
       var price = priceEl ? parsePrice(priceEl.textContent) : 0;
       var sizes = parseSizes(stampEl ? stampEl.textContent : '');
 
-      var isSold = false;
+      var isSold = (stampEl && stampEl.textContent.trim().toUpperCase() === 'SOLD');
       try {
         var soldItems = JSON.parse(localStorage.getItem('sf_sold_items') || '[]');
         if (soldItems.indexOf(name) !== -1) isSold = true;
